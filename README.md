@@ -1,49 +1,61 @@
-# Système de Détection d'Intrusions (IDS) par Machine Learning
+# Système de détection d'intrusions (IDS) par Machine Learning
 
-## Présentation du projet
-
-Ce projet consiste à concevoir et évaluer un système de détection d'intrusions (IDS) multiclasses à l'aide de techniques de Machine Learning, en utilisant le jeu de données CIC-IDS2017.
-
-L'objectif est de détecter et de classifier différents types de trafic réseau, notamment le trafic normal (BENIGN) et les différentes catégories d'attaques informatiques.
+## Présentation
+Ce projet conçoit et évalue un IDS multi-classes sur le jeu de données CIC-IDS2017.
+Il distingue le trafic normal (BENIGN) de plusieurs familles d'attaques.
 
 ## Jeu de données
-
-- **Dataset :** CIC-IDS2017
-- **Domaine :** Sécurité des réseaux
-- **Type de problème :** Classification multiclasses
+- **Dataset :** CIC-IDS2017 (Canadian Institute for Cybersecurity)
+- **Problème :** classification à 13 classes
+- **Volume :** 2 830 743 flux bruts, 2 498 105 après nettoyage
 
 ## Méthodologie
+- Exploration des données
+- Nettoyage et suppression des doublons
+- Gestion du déséquilibre (plafonnement et poids de classes)
+- Sélection de 20 variables
+- Comparaison des modèles avec validation croisée à 5 plis
+- Analyse des faux positifs et réglage du seuil d'alerte
 
-Le travail comprend les étapes suivantes :
+## Algorithmes comparés
+| Modèle | F1 macro (validation croisée) |
+|---|---|
+| Random Forest | 0,951 |
+| Arbre de décision | 0,938 |
+| Régression logistique | 0,810 |
+| SVM linéaire | 0,712 |
 
-- Exploration et analyse des données.
-- Nettoyage et prétraitement du dataset.
-- Gestion du déséquilibre des classes.
-- Sélection des variables pertinentes.
-- Entraînement et comparaison des modèles.
-- Évaluation des performances.
-- Analyse du taux de faux positifs.
-- Ajustement du seuil de détection.
+## Résultats du modèle final (Random Forest lissé)
+| Découpage | Détection | Fausses alertes |
+|---|---|---|
+| Aléatoire | 97,8 % | 0,10 % |
+| Chronologique | 83,7 % | 0,27 % |
 
-## Algorithmes étudiés
-
-- Decision Tree (Arbre de décision)
-- Random Forest (Forêt aléatoire)
-- Logistic Regression (Régression logistique)
-- Linear SVM (Machine à vecteurs de support)
+## Limites
+- Un seul jeu de données, issu d'un réseau de laboratoire
+- Modèle lissé conçu après observation des résultats de test
+- Attaques web et bots moins bien détectés
+- Détection d'attaques inconnues non évaluée
 
 ## Contenu du dépôt
+- `notebooks/IDS_v2.ipynb` : code et résultats
+- `rapport/Rapport_IDS_FINAL.pdf` : rapport du projet
+- `results/` : tableaux de résultats
 
-- `IDS_v2.ipynb` : Notebook Jupyter contenant les étapes de préparation des données, les expérimentations et l'évaluation des modèles.
-- `Rapport_IDS_FINAL` : Rapport final du projet (à ajouter).
+## Exécution
+1. Télécharger les fichiers CSV de CIC-IDS2017 et les placer dans un dossier `dataset/`.
+2. Installer les bibliothèques :
+   `pip install numpy pandas scikit-learn matplotlib seaborn joblib jupyter`
+3. Ouvrir `notebooks/IDS_v2.ipynb`, puis lancer *Kernel > Restart & Run All*.
 
 ## Réalisé par
-
 - Asma Talbi
-- Yahia Yasmine
+- Yasmine Yahia
+
+**Encadrante :** Mme Cherifi
 
 ## Informations académiques
-
-- **Module :** AASR – Apprentissage Automatique pour la Sécurité des Réseaux
-- **Année universitaire :** 2026–2027
-- **Thème :** Thème 1 – Système de détection d'intrusions par Machine Learning
+- **Module :** AASR, Machine Learning pour la sécurité des réseaux
+- **Université :** Abderrahmane Mira, Béjaïa
+- **Année universitaire :** 2026-2027
+- **Sujet 1 :** système de détection d'intrusions
