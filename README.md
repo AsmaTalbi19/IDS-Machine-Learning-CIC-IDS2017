@@ -55,7 +55,7 @@ Il distingue le trafic normal (BENIGN) de plusieurs familles d'attaques.
 **Encadrante :** Mme Cherifi
 
 ## Informations académiques
-- **Module :** AASR, Machine Learning pour la sécurité des réseaux
+- **Module :** AASR
 - **Université :** Abderrahmane Mira, Béjaïa
 - **Année universitaire :** 2026-2027
 - **Sujet 1 :** système de détection d'intrusions
