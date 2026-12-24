@@ -1,4 +1,0 @@
-FPR cible,Seuil,FPR mesuré (test),Taux de détection (test),Fausses alertes / M flux normaux
-0.01,0.050000000000000044,0.00906433312750849,0.9998706323724846,9064.333127508491
-0.001,1.0,0.0,0.0,0.0
-0.0001,1.0,0.0,0.0,0.0
